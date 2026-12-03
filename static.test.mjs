@@ -94,7 +94,7 @@ test('production preview serves SPA routes, assets, and JSON', { timeout: 20000 
   assert.match(html, /<div id="root"><\/div>/)
   assert.doesNotMatch(html, /\/src\/|node_modules/)
 
-  for (const route of ['/products/widget-1', '/unknown-client-route']) {
+  for (const route of ['/products/widget-1', '/about', '/unknown-client-route']) {
     const response = await fetch(new URL(route, origin))
     assert.equal(response.status, 200)
     assert.equal(await response.text(), html)

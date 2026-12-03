@@ -16,7 +16,8 @@ function Layout({ eyebrow, title, children }) {
     <main className="sample-sheet">
       <header className="sample-header">
         <Link className="sample-brand" to="/"><img src="/brand/builder.svg" alt="" width="32" height="32" />App Service Builder</Link>
-        <nav aria-label="Documentation">
+        <nav aria-label="Main navigation">
+          <Link to="/about">About</Link>
           <a href="https://react.dev/">React documentation</a>
           <a href="https://builder.appservice.azure.com/docs/">App Service Builder documentation</a>
         </nav>
@@ -127,6 +128,43 @@ function Product() {
   )
 }
 
+function About() {
+  return (
+    <Layout eyebrow="About / Our company" title="Northstar Lantern Works">
+      <p>
+        Northstar Lantern Works is a fictional outdoor technology company
+        founded in 2018 in Portland, Oregon. We design durable, solar-powered
+        lighting for campsites, coastal trails, and remote community projects.
+      </p>
+
+      <section className="company-facts" aria-label="Company facts">
+        <article>
+          <h2>Our mission</h2>
+          <p>Make dependable, low-impact light accessible wherever people gather outdoors.</p>
+        </article>
+        <article>
+          <h2>What we make</h2>
+          <p>Modular lanterns, weatherproof trail beacons, and rechargeable campsite hubs.</p>
+        </article>
+        <article>
+          <h2>People</h2>
+          <p>More than 80 designers, engineers, and field guides across Portland and Bend.</p>
+        </article>
+      </section>
+
+      <p>
+        Every Northstar product is assembled in our fictional Harbor Workshop
+        and backed by a ten-year repair promise.
+      </p>
+      <nav>
+        <Link className="button" to="/">
+          Return home
+        </Link>
+      </nav>
+    </Layout>
+  )
+}
+
 function NotFound() {
   return (
     <Layout eyebrow="Client-side 404" title="Page not found">
@@ -148,6 +186,7 @@ function App() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/products/widget-1" element={<Product />} />
+      <Route path="/about" element={<About />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   )
